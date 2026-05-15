@@ -1,0 +1,29 @@
+<svg width="540" height="128" viewBox="0 0 540 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">SG Shalini Gupta Digital Marketing Expert</title>
+  <desc id="desc">Rectangular logo with SG initials and Shalini Gupta digital marketing expert wordmark.</desc>
+  <defs>
+    <linearGradient id="mark" x1="24" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A"/>
+      <stop offset="0.55" stop-color="#1D4ED8"/>
+      <stop offset="1" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="540" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.58" stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF6FF"/>
+    </linearGradient>
+    <filter id="shadow" x="-12" y="-12" width="564" height="152" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect x="6" y="6" width="528" height="116" rx="24" fill="url(#panel)" stroke="#E2E8F0" filter="url(#shadow)"/>
+  <rect x="26" y="26" width="76" height="76" rx="20" fill="url(#mark)"/>
+  <text x="64" y="75" text-anchor="middle" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="31" font-weight="900" letter-spacing="-2">SG</text>
+  <circle cx="92" cy="36" r="5" fill="#CFFAFE"/>
+  <path d="M119 32V96" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="140" y="58" fill="#0F172A" font-family="Manrope, Inter, Arial, sans-serif" font-size="36" font-weight="850" letter-spacing="-0.8">Shalini Gupta</text>
+  <text x="142" y="86" fill="#2563EB" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="3.2">DIGITAL MARKETING EXPERT</text>
+  <path d="M418 42H493" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M418 86H493" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="510" cy="64" r="6" fill="#0F766E"/>
+</svg>
