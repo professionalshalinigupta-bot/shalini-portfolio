@@ -39,8 +39,25 @@ export function LeadForm() {
 
     setSubmitted(true);
     window.setTimeout(() => {
-      window.location.assign(site.whatsapp);
+      window.location.assign(createWhatsAppUrl());
     }, 2400);
+  }
+
+  function createLeadMessage() {
+    return [
+      "Hi Shalini, I filled the strategy call form.",
+      "",
+      `Name: ${form.name.trim()}`,
+      `Business: ${form.business.trim()}`,
+      `Phone: ${form.phone.trim()}`,
+      `Email: ${form.email.trim()}`,
+      "",
+      "I want to discuss my business growth."
+    ].join("\n");
+  }
+
+  function createWhatsAppUrl() {
+    return `https://api.whatsapp.com/send?phone=${site.whatsappPhone}&text=${encodeURIComponent(createLeadMessage())}`;
   }
 
   function sendLeadEmail() {
@@ -65,6 +82,7 @@ export function LeadForm() {
       business: form.business.trim(),
       phone: form.phone.trim(),
       email: form.email.trim(),
+      message: createLeadMessage(),
       _replyto: form.email.trim(),
       _subject: "New portfolio strategy call lead",
       _template: "table",
@@ -82,7 +100,7 @@ export function LeadForm() {
 
     document.body.appendChild(hiddenForm);
     hiddenForm.submit();
-    window.setTimeout(() => hiddenForm.remove(), 1000);
+    window.setTimeout(() => hiddenForm.remove(), 10000);
   }
 
   if (submitted) {
