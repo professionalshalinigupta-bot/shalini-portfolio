@@ -22,52 +22,67 @@ export function LeadForm() {
   const [form, setForm] = useState(initialForm);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState("");
 
   function updateField(field: keyof LeadFormState, value: string) {
     setForm((current) => ({ ...current, [field]: value }));
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!form.name.trim() || !form.business.trim() || !form.phone.trim() || !form.email.trim()) {
       return;
     }
 
-    setError("");
     setSubmitting(true);
 
-    try {
-      const formData = new FormData();
-      formData.append("name", form.name.trim());
-      formData.append("business", form.business.trim());
-      formData.append("phone", form.phone.trim());
-      formData.append("email", form.email.trim());
-      formData.append("_replyto", form.email.trim());
-      formData.append("_subject", "New portfolio strategy call lead");
-      formData.append("_template", "table");
-      formData.append("_honey", "");
+    sendLeadEmail();
 
-      const response = await fetch("https://formsubmit.co/ajax/professionalshalinigupta@gmail.com", {
-        method: "POST",
-        headers: {
-          Accept: "application/json"
-        },
-        body: formData
-      });
+    setSubmitted(true);
+    window.setTimeout(() => {
+      window.location.assign(site.whatsapp);
+    }, 2400);
+  }
 
-      if (!response.ok) {
-        throw new Error("Form submission failed");
-      }
+  function sendLeadEmail() {
+    const iframeName = "formsubmit-hidden-frame";
+    let iframe = document.querySelector<HTMLIFrameElement>(`iframe[name="${iframeName}"]`);
 
-      setSubmitted(true);
-      window.setTimeout(() => {
-        window.location.href = site.whatsapp;
-      }, 2400);
-    } catch {
-      setError("Something went wrong while sending your details. Please try again in a moment.");
-      setSubmitting(false);
+    if (!iframe) {
+      iframe = document.createElement("iframe");
+      iframe.name = iframeName;
+      iframe.style.display = "none";
+      document.body.appendChild(iframe);
     }
+
+    const hiddenForm = document.createElement("form");
+    hiddenForm.method = "POST";
+    hiddenForm.action = "https://formsubmit.co/professionalshalinigupta@gmail.com";
+    hiddenForm.target = iframeName;
+    hiddenForm.style.display = "none";
+
+    const fields = {
+      name: form.name.trim(),
+      business: form.business.trim(),
+      phone: form.phone.trim(),
+      email: form.email.trim(),
+      _replyto: form.email.trim(),
+      _subject: "New portfolio strategy call lead",
+      _template: "table",
+      _captcha: "false",
+      _honey: ""
+    };
+
+    Object.entries(fields).forEach(([name, value]) => {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = name;
+      input.value = value;
+      hiddenForm.appendChild(input);
+    });
+
+    document.body.appendChild(hiddenForm);
+    hiddenForm.submit();
+    window.setTimeout(() => hiddenForm.remove(), 1000);
   }
 
   if (submitted) {
@@ -182,11 +197,6 @@ export function LeadForm() {
         {submitting ? "Sending your details..." : "Submit & Continue on WhatsApp"}
         <ArrowRight aria-hidden="true" className="h-4 w-4" />
       </button>
-      {error ? (
-        <div className="mt-4 rounded-[8px] border border-red-100 bg-red-50 p-4 text-sm leading-6 text-red-700">
-          <p>{error}</p>
-        </div>
-      ) : null}
     </form>
   );
 }
